@@ -1,0 +1,57 @@
+[project]
+name = "fileservice"
+version = "0.1.0"
+description = "Reliable file catalogue downloader and digit statistics service"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "alembic==1.14.1",
+  "celery[redis]==5.4.0",
+  "fastapi==0.115.8",
+  "httpx==0.28.1",
+  "jinja2==3.1.5",
+  "psycopg[binary]==3.2.4",
+  "pydantic-settings==2.7.1",
+  "python-json-logger==3.2.1",
+  "redis==5.2.1",
+  "sqlalchemy==2.0.38",
+  "uvicorn[standard]==0.34.0",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project.optional-dependencies]
+dev = [
+  "mypy==1.15.0",
+  "pre-commit==4.1.0",
+  "pytest==8.3.4",
+  "pytest-cov==6.0.0",
+  "ruff==0.9.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy", "sqlalchemy.ext.mypy.plugin"]
+
+[[tool.mypy.overrides]]
+module = ["celery", "celery.*", "kombu", "kombu.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --disable-warnings --strict-markers"
+
+[tool.setuptools.package-data]
+app = ["static/*"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
