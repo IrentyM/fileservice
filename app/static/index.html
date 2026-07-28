@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Файловый сервис</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">Тестовое задание</p>
+        <h1>Каталог файлов</h1>
+        <p class="muted">Надёжная загрузка и статистика цифр</p>
+      </div>
+      <button id="downloadButton" class="primary">Скачать данные</button>
+    </header>
+
+    <section class="card" aria-labelledby="progressTitle">
+      <div class="section-title">
+        <h2 id="progressTitle">Прогресс загрузки</h2>
+        <span id="statusBadge" class="badge">Нет задачи</span>
+      </div>
+      <div class="metrics">
+        <div><span>Старт (НСК)</span><strong id="startedAt">—</strong></div>
+        <div><span>Получено имён</span><strong id="discovered">0</strong></div>
+        <div><span>Скачано</span><strong id="downloaded">0</strong></div>
+      </div>
+      <p id="jobMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="filesTitle">
+      <div class="section-title wrap">
+        <div>
+          <h2 id="filesTitle">Скачанные файлы</h2>
+          <p id="fileCount" class="muted">0 файлов</p>
+        </div>
+        <div class="actions">
+          <label>Сортировка
+            <select id="sortOrder">
+              <option value="desc">Сначала новые</option>
+              <option value="asc">Сначала старые</option>
+            </select>
+          </label>
+          <button id="selectAllFiles" class="secondary">Выбрать вообще все</button>
+          <button id="calculateButton" class="primary" disabled>Произвести расчёты</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><input id="selectPage" type="checkbox" aria-label="Выбрать страницу"></th><th>Имя файла</th><th>Время скачивания</th><th>Размер</th></tr></thead>
+          <tbody id="fileRows"><tr><td colspan="4" class="empty">Файлы ещё не загружены</td></tr></tbody>
+        </table>
+      </div>
+      <nav class="pagination" aria-label="Пагинация">
+        <button id="previousPage" class="secondary">Назад</button>
+        <span id="pageLabel">Страница 1</span>
+        <button id="nextPage" class="secondary">Вперёд</button>
+      </nav>
+    </section>
+
+    <section id="statisticsSection" class="card hidden" aria-labelledby="statisticsTitle">
+      <div class="section-title"><h2 id="statisticsTitle">Результаты расчётов</h2><span id="statisticsStatus" class="badge"></span></div>
+      <div id="overallStatistics"></div>
+      <div id="fileStatistics" class="table-wrap"></div>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+
